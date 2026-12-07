@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" class="chapter">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="description" content="Sandra's Workshop: chapter nine of the Rislyss chronicle, December 3312.">
+<title>Sandra's Workshop · Rislyss Chronicle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* Layout: one chronicle chapter as a single reading column, like a page of a ship's log bound as a book: dated entries, then a pager to the previous and next chapter. Same cockpit palette as the flight log; single dark world by choice. */
+article[id] { scroll-margin-top: 110px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site"><div class="in"><a class="brand" href="../index.html">CMDR <b>RISLYSS</b> · RI-X</a><ul><li><a class="pg" href="../index.html">Biography</a></li><li><a class="pg" href="../chronicle.html" aria-current="page">Chronicle</a></li><li><a class="pg" href="../journal.html">Journal</a></li><li><a class="pg" href="../log.html">Flight Log</a></li><li><a class="pg" href="../hangar.html">Hangar</a></li><li><a class="pg" href="../engineers.html">Engineers</a></li><li><a class="pg" href="../gallery.html">Gallery</a></li><li><a class="pg" href="../medical.html">Medical</a></li><li><a class="pg" href="../psychological.html">Psychological</a></li></ul></div></nav>
+<main class="wrap" id="main">
+
+<div class="crumb"><a href="../chronicle.html">← The Rislyss Chronicle</a></div>
+
+<section class="chapter">
+  <div class="label">Chapter nine · December 3312</div>
+  <h1>Sandra's Workshop</h1>
+
+  <article class="entry">
+    <div class="stamp"><b>Dec 3312</b><span>19:14 to 00:32</span><span class="loc">Diaguandri to Smojue QO-I d9-23</span></div>
+    <div class="body">
+      <h2>Gifts for Sandra's Workshop</h2>
+      <p>Sandra's Workshop had again asked independent pilots to carry its festive gifts, after a hack wiped most of the delivery data for its presents. She left Archangel at Ray Gateway and took Aurora, newly repainted, to Frost Dock in Njambalba, where she scanned the delivery beacon outside the outpost and bought eight gifts. She delivered them at Babcock Gateway in Nut, Bonkers in Wolf 25, Libby Orbital in Any Na, Baker Platform in Dogoneja, which took four, and Pratchett's Disc in HIP 74290, then flew home by way of Frost Dock, where she took one more gift aboard. The workshop lists its rewards as festive paint schemes for the Asp Explorer, Krait Phantom, Python, Alliance Chieftain and Type-11 Prospector, fireworks launchers and 50 million credits.</p>
+      <p>At Ray Gateway she sold cartographic data from 40 systems for 1,151,975 credits and reached rank 11 in Li Yong-Rui's service, and she collected the Office of Li Yong-Rui's care package of 20,000,000 credits from a Power Contact. A weekly placing of 409th among the power's agents had already paid 5,000,000 credits.</p>
+      <p>She then exchanged Aurora for Hymn of the Long Night, the last gift in her hold, and set out on the neutron route to Explorer's Anchorage at Stuemeae FG-Y d7561. In Col 359 Sector DG-O d6-17 a pilot named Chris Hesketh scanned her cargo and demanded it, and she jumped clear. At Smojue TY-S d3-79 she surveyed a life cloud near the star, logging Purpureum, Rubeum and Prasinum Metallic Crystals, the last new to her codex. Over eighteen jumps, eight of them boosted at white dwarf and neutron stars, she covered about 4,070 light years and mapped five bodies. She stopped for the night at the neutron star Smojue QO-I d9-23, the seventh waypoint of fifty-four, and shut down there at 00:32.</p>
+    </div>
+  </article>
+  <article class="entry">
+    <div class="stamp"><b>Dec 3312</b><span>18:45 to 23:01</span><span class="loc">Smojue QO-I d9-23 to Explorer's Anchorage</span></div>
+    <div class="body">
+      <h2>Explorer's Anchorage</h2>
+      <p>Hymn of the Long Night flew the rest of the route in sixty jumps, forty-nine of them boosted at neutron stars, covering about 23,070 light years. On the way she mapped sixteen worlds, among them an Earth-like world at Skaudou OO-O d7-155. Most had been mapped before. At Hypoe Flyi VF-L d9-2239, in the Empyrean Straits, she logged an ammonia world, two other planets and a moon that no pilot had recorded, and made the first maps of two water worlds. Fifteen jumps without refuelling brought her tank to 31 tonnes at Zunuae BQ-P e5-3305 before she stopped to fill it.</p>
+      <p>In Stuemeae FG-Y d7561 she surveyed a cloud of metallic crystals, mapped an Earth-like world and a water world, and docked at Explorer's Anchorage, 3.7 light years from Sagittarius A*. At 25,900 light years from Sol it is the farthest she has travelled, past Colonia's 22,000. The last of Sandra's Workshop's gifts was handed over there, and the workshop paid the fifty million credits it had promised. She kept the exploration data aboard and shut down at 23:01.</p>
+    </div>
+  </article>
+</section>
+
+<nav class="pager" aria-label="Chapters">
+  <a href="8.html"><span class="d">← Chapter eight</span><span class="t">Archangel</span></a>
+  <a class="nx" href="10.html"><span class="d">Chapter ten →</span><span class="t">Sagittarius A*</span></a>
+</nav>
+
+<footer>
+  <div>Compiled from the ship's journals of CMDR Rislyss to December 3312, with start-up and shutdown times in Galactic Standard, and her Pilots Federation service record for 3308 to 3310.</div>
+</footer>
+
+</main>
+
+<script>
+(() => {
+  // phones: the site nav slides away while scrolling down and returns on any scroll up
+  const nav = document.querySelector(".site-nav"), mq = matchMedia("(max-width: 600px)");
+  let lastY = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    nav.classList.toggle("away", mq.matches && y > lastY && y > nav.offsetHeight && !nav.contains(document.activeElement));
+    lastY = y;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

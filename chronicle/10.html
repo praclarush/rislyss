@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="chapter">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="description" content="Sagittarius A*: chapter ten of the Rislyss chronicle, December 3312.">
+<title>Sagittarius A* · Rislyss Chronicle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<style>
+/* Layout: one chronicle chapter as a single reading column, like a page of a ship's log bound as a book: dated entries, then a pager to the previous and next chapter. Same cockpit palette as the flight log; single dark world by choice. */
+article[id] { scroll-margin-top: 110px; }
+.tolatest { justify-self: start; font-family: var(--f-mono); font-size: 13px; color: var(--accent); text-decoration: none; padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center; }
+.tolatest:hover { text-decoration: underline; }
+.tolatest:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Site"><div class="in"><a class="brand" href="../index.html">CMDR <b>RISLYSS</b> · RI-X</a><ul><li><a class="pg" href="../index.html">Biography</a></li><li><a class="pg" href="../chronicle.html" aria-current="page">Chronicle</a></li><li><a class="pg" href="../journal.html">Journal</a></li><li><a class="pg" href="../log.html">Flight Log</a></li><li><a class="pg" href="../hangar.html">Hangar</a></li><li><a class="pg" href="../engineers.html">Engineers</a></li><li><a class="pg" href="../gallery.html">Gallery</a></li><li><a class="pg" href="../medical.html">Medical</a></li><li><a class="pg" href="../psychological.html">Psychological</a></li></ul></div></nav>
+<main class="wrap" id="main">
+
+<div class="crumb"><a href="../chronicle.html">← The Rislyss Chronicle</a></div>
+
+<section class="chapter">
+  <div class="label">Chapter ten · December 3312</div>
+  <h1>Sagittarius A*</h1>
+  <a class="tolatest" href="#latest">Jump to the latest entry ↓</a>
+
+  <article class="entry" id="latest">
+    <div class="stamp"><b>Dec 3312</b><span>02:42 to 03:09</span><span class="loc">Sagittarius A*</span></div>
+    <div class="body">
+      <h2>The Centre</h2>
+      <p>She had the neutron stars' wear on Hymn of the Long Night repaired at Explorer's Anchorage for 557,111 credits and made the one jump, 3.7 light years, to Sagittarius A*, the supermassive black hole at the centre of the galaxy. The scanner put it at 516,608 solar masses, with a single B-type star, Source 2, in attendance. She held station at The Centre, where a tourist beacon marks the place and cruise liners bring their passengers, and stayed a long while, first in the pilot's chair and then at the lounge window, watching the starlight bend around it. By her own account it was the first time since she began flying that she had felt very small.</p>
+      <p>She jumped back to Stuemeae FG-Y d7561, stopped at the Event Horizon installation, and shut down docked at Explorer's Anchorage at 03:09.</p>
+    </div>
+  </article>
+</section>
+
+<nav class="pager" aria-label="Chapters">
+  <a href="9.html"><span class="d">← Chapter nine</span><span class="t">Sandra's Workshop</span></a>
+  <a class="nx" href="../chronicle.html#now"><span class="d">Today →</span><span class="t">Where she stands now</span></a>
+</nav>
+
+<footer>
+  <div>Compiled from the ship's journals of CMDR Rislyss to December 3312, with start-up and shutdown times in Galactic Standard, and her Pilots Federation service record for 3308 to 3310.</div>
+</footer>
+
+</main>
+
+<script>
+(() => {
+  // phones: the site nav slides away while scrolling down and returns on any scroll up
+  const nav = document.querySelector(".site-nav"), mq = matchMedia("(max-width: 600px)");
+  let lastY = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    nav.classList.toggle("away", mq.matches && y > lastY && y > nav.offsetHeight && !nav.contains(document.activeElement));
+    lastY = y;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
