@@ -98,8 +98,6 @@ dialog.lightbox button:focus-visible { outline: 2px solid var(--accent); outline
 .era li .d { font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
 .mapgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
 .mapbox svg { width: 100%; height: auto; display: block; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin-top: 10px; }
-.legend i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
 .jleg { font-family: var(--f-display); font-size: 12px; letter-spacing: .02em; padding: 10px 0 4px; display: flex; align-items: center; gap: 8px; }
 .jleg i { width: 14px; height: 2px; display: inline-block; }
 .jump:last-child { border-bottom: 0; }
@@ -107,7 +105,7 @@ dialog.lightbox button:focus-visible { outline: 2px solid var(--accent); outline
 .jump .sys { overflow-wrap: anywhere; }
 .jump .sys em { font-style: normal; color: var(--muted); font-size: 12px; margin-left: 4px; font-family: var(--f-mono); }
 .jump .d { font-family: var(--f-mono); color: var(--cyan); font-size: 12px; }
-.jtot { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
+.jtot { display: flex; gap: 12px; justify-content: space-between; font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
 .jtot b { color: var(--fg); font-weight: 600; }
 .log { display: grid; gap: 0; }
 .day { font-family: var(--f-display); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 14px 0 8px; }
@@ -135,7 +133,6 @@ dialog.lightbox button:focus-visible { outline: 2px solid var(--accent); outline
 .stat { background: var(--bg); padding: 14px 16px; display: grid; gap: 2px; }
 .stat .v { font-family: var(--f-display); font-size: 24px; font-weight: 600; }
 text { font-family: var(--f-mono); }
-@media (prefers-reduced-motion: no-preference) { .route-line { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s .3s ease-out forwards; } @keyframes draw { to { stroke-dashoffset: 0; } } }
 .subject { font-family: var(--f-display); font-size: 17px; letter-spacing: .06em; }
 .subject b { color: var(--fg); font-weight: 600; }
 .exam { display: grid; gap: 0; }

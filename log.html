@@ -142,7 +142,23 @@ h1 span { color: var(--accent); }
 /* Ledger */
 .wf { overflow-x: auto; }
 .wf::after, .swim::after { right: 0; bottom: 0; }
-#map text { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+#map text { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+#map { cursor: grab; touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; background: var(--bg); overflow: hidden; }
+#map:active { cursor: grabbing; }
+#map:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mapwrap { position: relative; }
+.mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.mapbar select, .mapbar button { font: 600 13px var(--f-display); background: var(--bg); color: var(--fg); border: 1px solid var(--line); padding: 8px 12px; min-height: 44px; min-width: 44px; cursor: pointer; }
+.mapbar select { flex: 1 1 200px; min-width: 0; }
+.mapbar button:hover, .mapbar select:hover { border-color: var(--accent-dim); }
+.mapbar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.mapbar :focus-visible, button.jleg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zooms { display: flex; gap: 4px; }
+#maptip { position: absolute; z-index: 2; pointer-events: none; max-width: min(280px, 90%); display: grid; gap: 2px; padding: 8px 10px; background: var(--panel); border: 1px solid var(--accent-dim); font-size: 12px; line-height: 1.35; color: var(--muted); }
+#maptip[hidden] { display: none; }
+#maptip b { color: var(--fg); font-size: 13px; }
+button.jleg { width: 100%; background: none; border: 0; text-align: left; cursor: pointer; }
+button.jleg i { flex: none; }
 .notes > summary { font-family: var(--f-display); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); cursor: pointer; list-style: none; padding: 6px 0; display: flex; align-items: center; min-height: 44px; }
 .notes > summary:hover { color: var(--fg); }
 .notes .sub { display: grid; gap: 12px; margin: 6px 0 0; }
@@ -213,7 +229,7 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
     <div class="kpi"><span class="label">Credit balance</span><span class="v num">1,960.96<small>M CR</small></span></div>
     <div class="kpi"><span class="label">Total assets</span><span class="v num">2,828.9<small>M CR</small></span></div>
     <div class="kpi"><span class="label">Ships owned</span><span class="v num">14</span></div>
-    <div class="kpi"><span class="label">Lifetime play</span><span class="v num">380 <small>hours</small></span></div>
+    <div class="kpi"><span class="label">Lifetime play</span><span class="v num">707 <small>hours</small></span></div>
   </div>
 </header>
 
@@ -230,108 +246,29 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
   <h2>Flight path</h2>
   <div class="mapgrid">
     <div class="panel mapbox">
-      <svg id="map" viewBox="0 0 760 630" role="img" aria-label="Top-down galactic plot of 42 hyperspace jumps: Pleiades to Diaguandri, a loop to Ebor, a round trip to Orrere, a run east to HR 3230, the run back, Aurora's trader and engineer tour, her six-engineer circuit home, the Achenar, trader and engineer run, Aurora's last engineer, Void Runner's rare-goods run, a salvage hop to Arietis Sector UJ-Q b5-1, Void Runner's Powerplay deliveries, Aurora's courier runs around Yoru, Void Runner's Xihe and Zacariah Nemo run, Aurora's trip to Palin, Invictus's salvage run to HIP 20567 and Altair and her sale in Luyten's Star, Aurora's return to HR 3230 and the brokers, Invictus's palladium run to LHS 501, the Caspian's engineering circuits, Hymn of the Long Night's shakedown cruise, her first sampling day around Synuefai, and her second, on to HIP 16403 and Wredguia"></svg>
-      <div class="legend">
-        <span><i style="background:var(--cyan)"></i>Leg 1 · Pleiades to Diaguandri</span>
-        <span><i style="background:var(--accent)"></i>Leg 2 · Ebor and Caillie Town loop</span>
-        <span><i style="background:var(--good)"></i>Leg 3 · Orrere round trip</span>
-        <span><i style="background:var(--violet)"></i>Leg 4 · East to HR 3230</span>
-        <span><i style="background:var(--gold)"></i>Leg 5 · HR 3230 home</span>
-        <span><i style="background:var(--rose)"></i>Leg 6 · Aurora: traders and engineers</span>
-        <span><i style="background:var(--sky)"></i>Leg 7 · Aurora: six engineers, home</span>
-        <span><i style="background:var(--mint)"></i>Leg 8 · Aurora: Achenar, traders, Hera Tani, Bill Turner</span>
-        <span><i style="background:var(--lime)"></i>Leg 9 · Aurora: Ram Tah, home</span>
-        <span><i style="background:var(--peach)"></i>Leg 10 · Void Runner: Damna rare goods</span>
-        <span><i style="background:var(--sand)"></i>Leg 11 · Void Runner: salvage, Arietis Sector UJ-Q b5-1</span>
-        <span><i style="background:var(--plum)"></i>Leg 12 · Void Runner: Powerplay deliveries</span>
-        <span><i style="background:var(--olive)"></i>Leg 13 · Aurora: couriers to Yoru and Caledo</span>
-        <span><i style="background:var(--rust)"></i>Leg 14 · Aurora: Party of Yoru missions, home</span>
-        <span><i style="background:var(--teal)"></i>Leg 15 · Void Runner: Xihe, Hollos, Zacariah Nemo</span>
-        <span><i style="background:var(--amber)"></i>Leg 16 · Aurora: Arque for a cargo rack, home</span>
-        <span><i style="background:var(--ice)"></i>Leg 17 · Invictus: HIP 20567, fleet carriers, Altair</span>
-        <span><i style="background:var(--berry)"></i>Leg 18 · Invictus: Luyten's Star sale, home</span>
-        <span><i style="background:var(--moss)"></i>Leg 19 · Aurora: LHS 417, east to HR 3230</span>
-        <span><i style="background:var(--sun)"></i>Leg 20 · Aurora: HR 3230 home, the three brokers</span>
-        <span><i style="background:var(--slate)"></i>Leg 21 · Invictus: palladium from LHS 501</span>
-        <span><i style="background:var(--lagoon)"></i>Leg 22 · Caspian: Farseer, Lei Cheung, home</span>
-        <span><i style="background:var(--clay)"></i>Leg 23 · Aurora: Koli Discii, Wolf 1241, home</span>
-        <span><i style="background:var(--lavender)"></i>Leg 24 · Caspian: Ram Tah, Lei Cheung</span>
-        <span><i style="background:var(--dusk)"></i>Leg 25 · Hymn of the Long Night: Palin, Dweller, Selene Jean, Bill Turner</span>
-        <span><i style="background:var(--ember)"></i>Leg 26 · Hymn of the Long Night: Hera Tani, home</span>
-        <span><i style="background:var(--aqua)"></i>Leg 27 · Shakedown: Jackson's Lighthouse, HIP 15609</span>
-        <span><i style="background:var(--rosewood)"></i>Leg 28 · Shakedown: Lei Cheung, home</span>
-        <span><i style="background:var(--fern)"></i>Leg 29 · Expedition: Synuefai and Mel 22 Sector</span>
-        <span><i style="background:var(--coral)"></i>Leg 30 · Expedition: HIP 16403, Wredguia</span>
-        <span><i style="background:var(--orchid)"></i>Leg 31 · Expedition: south-west through Synuefai</span>
-        <span><i style="background:var(--tangerine)"></i>Leg 32 · Expedition: Synuefai, past 1,100 ly</span>
-        <span><i style="background:var(--jade)"></i>Leg 33 · Expedition: Synuefai JC-B, QA-B, HT-E</span>
-        <span><i style="background:var(--sapphire)"></i>Leg 34 · Expedition: into Oochost, to the neutron star</span>
-        <span><i style="background:var(--blush)"></i>Leg 35 · Expedition: 393.5 ly boost, Oochost, north to Synuefai</span>
-        <span><i style="background:var(--citrine)"></i>Leg 36 · Expedition: north to the Taurus Dark Region</span>
-        <span><i style="background:var(--cobalt)"></i>Leg 37 · Expedition: last samples, Taurus Dark Region to the Pleiades</span>
-        <span><i style="background:var(--ivory)"></i>Leg 38 · Home to Diaguandri, through a hyperdiction</span>
-        <span><i style="background:var(--sunrise)"></i>Leg 39 · To Sol, the cradle</span>
-        <span><i style="background:var(--nebula)"></i>Leg 40 · Sol to the Red Spider Nebula</span>
-        <span><i style="background:var(--crimson)"></i>Leg 41 · Red Spider, Omega and Lagoon nebulae</span>
-        <span><i style="background:var(--viridian)"></i>Leg 42 · Trifid, Eagle, Viridian Dreams, the Collection of Wonders, Campana Aurora</span>
-        <span><i style="background:var(--aurora)"></i>Leg 43 · Skaudai to the Fields of Elysium</span>
-        <span><i style="background:var(--elysium)"></i>Leg 44 · To Arcane Allure</span>
-        <span><i style="background:var(--arcane)"></i>Leg 45 · Matryoshka and the Dryio Flyuae neutrons</span>
-        <span><i style="background:var(--colonia)"></i>Leg 46 · Evelyn's Light, Monde de la Mort, Colonia</span>
-        <span><i style="background:var(--jaques)"></i>Leg 47 · Colonia: Kinesi and Carcosa</span>
-        <span><i style="background:var(--homeward)"></i>Leg 48 · Colonia to Diaguandri, 84 jumps</span>
-        <span><i style="background:var(--toil)"></i>Leg 49 · Invictus: LFT 509</span>
-        <span><i style="background:var(--salvage)"></i>Leg 50 · Invictus: LFT 509 home</span>
-        <span><i style="background:var(--merit)"></i>Leg 51 · Invictus: a Powerplay round, Arietis and Col 285</span>
-        <span><i style="background:var(--wreck)"></i>Leg 52 · Invictus: power wreckage in Simarasir and Volkhabe</span>
-        <span><i style="background:var(--skin)"></i>Leg 53 · Void Runner: Altairian Skin from Altair to Volkhabe</span>
-        <span><i style="background:var(--outbound)"></i>Leg 54 · Hymn of the Long Night: outbound for Colonia, 36 jumps</span>
-        <span><i style="background:var(--crossing)"></i>Leg 55 · Pyraleau to Boeph, 44 jumps, 22 boosted</span>
-        <span><i style="background:var(--landfall)"></i>Leg 56 · Boeph to Colonia, 17 jumps</span>
-        <span><i style="background:var(--ore)"></i>Leg 57 · Hephaestus: mining and rescue around Colonia, Tir to Los</span>
-        <span><i style="background:var(--power)"></i>Leg 58 · Hymn of the Long Night: Carcosa, then power jobs at Ogmar and Magellan</span>
-        <span><i style="background:var(--raid)"></i>Leg 59 · Hymn of the Long Night: Asura and Santos Dumont, then Carcosa and Jaques</span>
-        <span><i style="background:var(--hunt)"></i>Leg 60 · Artemis: bounties at Ogmar, then Ratraii and The Brig</span>
-        <span><i style="background:var(--strike)"></i>Leg 61 · Artemis to Tenjin and Colonia, then Hymn of the Long Night to the raid at Carcosa</span>
-        <span><i style="background:var(--homeward)"></i>Leg 62 · Hymn of the Long Night: Carcosa to Diaguandri, 85 jumps, then LHS 1163</span>
-        <span><i style="background:var(--raid)"></i>Leg 63 · Hymn of the Long Night: LP 355-65, Fiden and Teleu, then the raid at Fiden</span>
-        <span><i style="background:var(--raid)"></i>Leg 64 · Hymn of the Long Night back to Makonda and Diaguandri, then Aurora to Lymar's Obligation, Fiden</span>
-        <span><i style="background:var(--violet)"></i>Leg 65 · Aurora: Fiden to Diaguandri, then nine jumps east to the Guardian structure at Synuefe EU-Q c21-10</span>
-        <span><i style="background:var(--teal)"></i>Leg 66 · Aurora: on to the Guardian ruins at Col 173 Sector QU-O d6-25, and Reinhold Terminal</span>
-        <span><i style="background:var(--lagoon)"></i>Leg 67 · Aurora: home from Col 173 by Xiripa for the diagnostic sensors, Diaguandri and Njulngan</span>
-        <span><i style="background:var(--amber)"></i>Leg 68 · Aurora: Wolf 1241 and Dav's Hope, then north to Outotz IT-Z c13-2 for technetium</span>
-        <span><i style="background:var(--sky)"></i>Leg 69 · Aurora: yttrium at Outotz LS-K d8-3, home by the neutron star PSR J0633+1746</span>
-        <span><i style="background:var(--rose)"></i>Leg 70 · Invictus: Diaguandri to Robigo</span>
-        <span><i style="background:var(--sand)"></i>Leg 71 · Invictus: Robigo home to Diaguandri, Avalon left at Hauser's Reach</span>
-        <span><i style="background:var(--salvage)"></i>Leg 72 · Invictus: a circuit of high grade emissions around Diaguandri</span>
-        <span><i style="background:var(--ore)"></i>Leg 73 · Invictus: the traders at Wolf 1241 and Njulngan, then emissions at HIP 13644</span>
-        <span><i style="background:var(--merit)"></i>Leg 74 · Invictus: more emissions, HIP 13644 to HR 1076</span>
-        <span><i style="background:var(--coral)"></i>Leg 75 · Invictus: the Outbreak and Civil Unrest emissions, HR 1076 to Arietis Sector HW-W c1-11</span>
-        <span><i style="background:var(--lagoon)"></i>Leg 76 · Invictus: the wars, Tesla Terminal's trades and full holds, then home to Diaguandri</span>
-        <span><i style="background:var(--amber)"></i>Leg 77 · Aurora: Diaguandri to HIP 36601 by three neutron stars, polonium from the shards</span>
-        <span><i style="background:var(--sky)"></i>Leg 78 · Aurora: ruthenium, tellurium and technetium at HIP 36601, then Outotz LS-K d8-3</span>
-        <span><i style="background:var(--teal)"></i>Leg 79 · Aurora: yttrium and antimony at Outotz LS-K d8-3, then sixteen jumps toward home to HR 3230</span>
-        <span><i style="background:var(--power)"></i>Leg 80 · Aurora: selenium at HR 3230, then wake scans at the 60 Tauri famine and the trader at Concordia</span>
-        <span><i style="background:var(--rose)"></i>Leg 81 · Aurora: the last wake scans at 60 Tauri, then the Jameson crash site at HIP 12099</span>
-        <span><i style="background:var(--lime)"></i>Leg 82 · Aurora: crash-site data runs to Ray Gateway, then the traders at Wolf 1241 and Njulngan</span>
-        <span><i style="background:var(--cobalt)"></i>Leg 83 · Aurora to HIP 16709, where Archangel is bought; Archangel home and east to Farseer at Deciat</span>
-        <span><i style="background:var(--ember)"></i>Leg 84 · Archangel: Selene Jean at Kuk, armour at Sirius, The Dweller and Bill Turner, back to Kuk</span>
-        <span><i style="background:var(--jade)"></i>Leg 85 · Archangel: McQuinn, Vatermann, Lei Cheung and Hera Tani, then home and the first bounties</span>
-        <span><i style="background:var(--crimson)"></i>Leg 86 · Archangel: bounty hunting at the Diaguandri nav beacon</span>
-        <span><i style="background:var(--sky)"></i>Leg 87 · Archangel at Diaguandri for Li Yong-Rui, then Invictus to Balante for salvage</span>
-        <span><i style="background:var(--mint)"></i>Leg 88 · Invictus home from the Balante wrecks; Archangel at a Diaguandri power convoy</span>
-        <span><i style="background:var(--berry)"></i>Leg 89 · Aurora: Sandra's Workshop gifts from Frost Dock to Nut, Wolf 25, Any Na, Dogoneja and HIP 74290, and home</span>
-        <span><i style="background:var(--elysium)"></i>Leg 90 · Hymn of the Long Night sets out for Explorer's Anchorage, as far as Smojue QO-I d9-23</span>
-        <span><i style="background:var(--violet)"></i>Leg 91 · Hymn of the Long Night: neutron stars to Explorer's Anchorage, beside Sagittarius A*</span>
-        <span><i style="background:var(--gold)"></i>Leg 92 · Hymn of the Long Night: Sagittarius A* and back to Explorer's Anchorage</span>
-        <span>Galactic top-down · core is up · grid 100 ly</span>
+      <div class="mapbar">
+        <label class="label" for="trip">Trip</label>
+        <select id="trip"></select>
+        <button type="button" data-view="galaxy" aria-pressed="false">Galaxy</button>
+        <button type="button" data-view="bubble" aria-pressed="false">Bubble</button>
+        <span class="zooms">
+          <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" data-zoom="fit">Fit</button>
+        </span>
       </div>
+      <div class="mapwrap">
+        <svg id="map" viewBox="0 0 760 630" role="img" tabindex="0" aria-label="Top-down galactic map"></svg>
+        <div id="maptip" hidden></div>
+      </div>
+      <p class="jkey">Seen from above, core at the top. Grey is everything else flown; in Galaxy and Bubble the latest trip is orange. Dashed rings measure from Sol. Point at or tap a system for details. Drag to move; click the map, then scroll to zoom. On a phone, use two fingers.</p>
     </div>
     <div class="panel">
-      <div class="label" style="margin-bottom:6px">Hyperspace jumps</div>
+      <div class="label" id="jtitle">Hyperspace jumps</div>
+      <p class="jkey" id="jsum" style="margin:2px 0 6px"></p>
       <div class="jumps" id="jumps"></div>
       <div class="jtot"><span>1,123 jumps on the mapped legs</span><span><b>161,251.6</b> ly · <b>4,165.4</b> t fuel</span></div>
-      <p class="jkey">Newest first. The letters after each system give its main star's class: O to M are ordinary stars from hottest to coolest, N a neutron star, D white dwarfs, L, T and Y brown dwarfs, TTS a T Tauri star and H a black hole.</p>
+      <p class="jkey">Newest first; a leg's heading zooms the map to it. The letters after each system give its main star's class: O to M are ordinary stars from hottest to coolest, N a neutron star, D white dwarfs, L, T and Y brown dwarfs, TTS a T Tauri star and H a black hole.</p>
     </div>
   </div>
   <details class="notes"><summary>Route notes</summary>
@@ -1891,7 +1828,7 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
     61: { col: C.strike, name: "Leg 61 · Artemis to Tenjin and Colonia, then Hymn of the Long Night to the raid at Carcosa" },
     62: { col: C.homeward, name: "Leg 62 · Hymn of the Long Night: Carcosa to Diaguandri, 85 jumps, then LHS 1163" },
     63: { col: C.raid, name: "Leg 63 · Hymn of the Long Night: LP 355-65, Fiden and Teleu, then the raid at Fiden" },
-    64: { col: C.raid, name: "Leg 64 · Hymn of the Long Night back to Makonda and Diaguandri, then Aurora to Lymar's Obligation, Fiden" },
+    64: { col: C.sky, name: "Leg 64 · Hymn of the Long Night back to Makonda and Diaguandri, then Aurora to Lymar's Obligation, Fiden" },
     65: { col: C.violet, name: "Leg 65 · Aurora: Fiden to Diaguandri, then nine jumps east to the Guardian structure at Synuefe EU-Q c21-10" },
     66: { col: C.teal, name: "Leg 66 · Aurora: on to the Guardian ruins at Col 173 Sector QU-O d6-25, and Reinhold Terminal" },
     67: { col: C.lagoon, name: "Leg 67 · Aurora: home from Col 173 by Xiripa for the diagnostic sensors, Diaguandri and Njulngan" },
@@ -1921,64 +1858,33 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
     91: { col: C.violet, name: "Leg 91 · Hymn of the Long Night: neutron stars to Explorer's Anchorage, beside Sagittarius A*" },
     92: { col: C.gold, name: "Leg 92 · Hymn of the Long Night: Sagittarius A* and back to Explorer's Anchorage" }
   };
-  const map = document.getElementById("map");
-  // only the last SHOW legs are drawn, starting from where the first of them set out
-  const SHOW = 10;
-  const maxLeg = Math.max(...sys.map(s => s.leg)), minLeg = maxLeg - SHOW + 1;
-  const vis = sys.slice(Math.max(sys.findIndex(s => s.leg >= minLeg) - 1, 0));
-  document.querySelectorAll(".legend span").forEach(sp => {
-    const m = sp.textContent.match(/^Leg (\d+) /);
-    if (m && +m[1] < minLeg) sp.remove();
-  });
-  // newest leg first; the closing map note stays last
-  const legend = document.querySelector(".legend");
-  [...legend.children].filter(sp => /^Leg \d+ /.test(sp.textContent)).reverse().forEach(sp => legend.insertBefore(sp, legend.lastElementChild));
-  function drawMap() {
-  map.textContent = "";
-  const W = Math.max(Math.round(map.getBoundingClientRect().width) || 760, 300), H = Math.round(W * 630 / 760), pad = W < 500 ? 18 : 30;
-  map.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const xs = vis.map(s => s.x).concat(0), zs = vis.map(s => s.z).concat(0);
-  const x0 = Math.floor(Math.min(...xs) / 50) * 50 - 30, x1 = Math.ceil(Math.max(...xs) / 50) * 50 + 30;
-  const z0 = Math.floor(Math.min(...zs) / 50) * 50 - 30, z1 = Math.ceil(Math.max(...zs) / 50) * 50 + 30;
-  const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (z1 - z0));
-  const px = x => pad + (x - x0) * k;
-  const py = z => H - pad - (z - z0) * k;
-  const gs = Math.max(x1 - x0, z1 - z0) > 2500 ? 1000 : 100;
-  let lastTick = 40;
-  for (let x = Math.ceil(x0 / gs) * gs; x <= x1; x += gs) {
-    el("line", { x1: px(x), x2: px(x), y1: py(z1), y2: py(z0), stroke: C.line, "stroke-width": 1 }, map);
-    if (px(x) - lastTick < 48 || px(x) > W - 20) continue;
-    lastTick = px(x);
-    el("text", { x: px(x), y: H - 6, "text-anchor": "middle", "font-size": 11, fill: C.muted }, map, x === 0 ? "x 0" : x);
-  }
-  let lastZ = H;
-  for (let z = Math.ceil(z0 / gs) * gs; z <= z1; z += gs) {
-    el("line", { x1: px(x0), x2: px(x1), y1: py(z), y2: py(z), stroke: C.line, "stroke-width": 1 }, map);
-    if (lastZ - py(z) < 18) continue;
-    lastZ = py(z);
-    el("text", { x: 4, y: py(z) + 4, "font-size": 11, fill: C.muted }, map, z === 0 ? "z 0" : z);
-  }
-  [100, 200, 300, 400].forEach(r => {
-    el("circle", { cx: px(0), cy: py(0), r: r * k, fill: "none", stroke: C.dim, "stroke-dasharray": "2 5", "stroke-width": 1 }, map);
-    if (r < 400) el("text", { x: px(0) + 4, y: py(-r) - 4, "font-size": 11.5, fill: C.dim }, map, r + " ly");
-  });
-  el("circle", { cx: px(0), cy: py(0), r: 4, fill: C.fg }, map);
-  const solLabel = el("text", { x: px(0) - 8, y: py(0) - 8, "font-size": 11, fill: C.fg, "text-anchor": "end" }, map, "Sol");
-  el("circle", { cx: px(-78.59), cy: py(-340.53), r: 3, fill: "none", stroke: C.muted }, map);
-  el("text", { x: px(-78.59) + 7, y: py(-340.53) + 4, "font-size": 11.5, fill: C.muted }, map, "Merope (Pleiades)");
-  // one polyline per leg, each starting where the previous leg ended
-  for (let L = maxLeg; L >= minLeg; L--) {
-    const first = vis.findIndex(s => s.leg === L);
-    const last = vis.length - 1 - [...vis].reverse().findIndex(s => s.leg === L);
-    const pts = vis.slice(Math.max(first - 1, 0), last + 1)
-      .map(s => px(s.x).toFixed(1) + "," + py(s.z).toFixed(1)).join(" ");
-    el("polyline", { points: pts, fill: "none", stroke: LEGS[L].col, "stroke-width": L === 1 ? 2 : 1.6, "stroke-linejoin": "round", class: "route-line" }, map);
-  }
+  // Trips group the legs: each runs from its first leg to the leg before the next trip, so a new leg joins the last one
+  const TRIPS = [
+    { from: 1, name: "Pleiades, home and HR 3230" },
+    { from: 6, name: "Aurora's engineers" },
+    { from: 10, name: "Rare goods, couriers and salvage" },
+    { from: 22, name: "Fitting out Hymn of the Long Night" },
+    { from: 29, name: "The first expedition" },
+    { from: 39, name: "Colonia and back" },
+    { from: 49, name: "Invictus: salvage and Powerplay" },
+    { from: 54, name: "Return to Colonia" },
+    { from: 63, name: "The raid at Fiden" },
+    { from: 65, name: "Guardian sites" },
+    { from: 68, name: "Technetium at Outotz" },
+    { from: 70, name: "Robigo" },
+    { from: 72, name: "High grade emissions" },
+    { from: 77, name: "Crystalline shards and crash sites" },
+    { from: 83, name: "Archangel" },
+    { from: 89, name: "Sandra's Workshop" },
+    { from: 90, name: "Sagittarius A*" }
+  ];
+  const map = document.getElementById("map"), mapTip = document.getElementById("maptip"), tripSel = document.getElementById("trip");
   const labels = {
     "Pleiades Sector LY-Q b5-2": ["LY-Q b5-2 · start, SRV", -9, 4, "end", C.bad],
     "Bharani": ["Bharani · B", -9, 4, "end"],
     "Diaguandri": ["Diaguandri · home", -13, 16, "end", C.fg],
-    "Stuemeae FG-Y d7561": ["Explorer's Anchorage · Sagittarius A* · now", 9, 4, "start", C.fg],
+    "Stuemeae FG-Y d7561": ["Explorer's Anchorage", 9, 4, "start", C.fg],
+    "Sagittarius A*": ["Sagittarius A*", -9, 4, "end", C.fg],
     "Skaudou OO-O d7-155": ["Skaudou OO-O d7-155 · Earth-like", 9, 4, "start"],
     "Hypoe Flyi VF-L d9-2239": ["Hypoe Flyi VF-L d9-2239 · ammonia world", 9, 4, "start"],
     "Balante": ["Balante · Laplace Ring", 9, 4, "start"],
@@ -2051,39 +1957,228 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
     "LFT 509": ["LFT 509 · newly opened", 9, 4, "start", C.bad],
     "Pleiades Sector XZ-Y c11": ["Pleiades XZ-Y c11 · end of the expedition, hyperdiction", -9, 16, "end", C.bad]
   };
-  const seen = {}, cands = [];
-  vis.forEach((s, i) => {
-    if (seen[s.n]) return;
-    seen[s.n] = 1;
-    const cx = px(s.x), cy = py(s.z);
-    if (s.n === "Colonia") el("circle", { cx, cy, r: 9, fill: "none", stroke: C.accent, "stroke-width": 1 }, map);
-    el("rect", { x: cx - 3.2, y: cy - 3.2, width: 6.4, height: 6.4, transform: `rotate(45 ${cx} ${cy})`, fill: LEGS[s.leg].col }, map);
-    const lb = labels[s.n];
-    if (lb) cands.push({ x: cx + lb[1], y: cy + lb[2], lb, i, key: !!lb[4] });
-  });
-  // place labels without overlaps: highlighted first, then the most recent; on a narrow map only the highlighted ones
-  const fs = 11.5, placed = [{ x0: px(0) - 40, x1: px(0), y0: py(0) - 20, y1: py(0) - 4 }];
-  cands.filter(c => c.key || W >= 500).sort((a, b) => (b.key - a.key) || (b.i - a.i)).forEach(c => {
-    const w = c.lb[0].length * fs * 0.6, x0 = c.lb[3] === "end" ? c.x - w : c.lb[3] === "middle" ? c.x - w / 2 : c.x;
-    const box = { x0: x0 - 2, x1: x0 + w + 2, y0: c.y - fs, y1: c.y + 3 };
-    if (box.x0 < 0 || box.x1 > W || placed.some(p => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0)) return;
-    placed.push(box);
-    el("text", { x: c.x, y: c.y, "font-size": fs, fill: c.lb[4] || C.muted, "text-anchor": c.lb[3] }, map, c.lb[0]);
-  });
-  map.appendChild(solLabel);
-  if (minLeg <= 4) el("text", { x: px(210), y: py(-95), "font-size": 11.5, fill: C.violet, "text-anchor": "middle" }, map, "449 ly east · 7 jumps");
-  el("text", { x: W - pad, y: 16, "font-size": 11, fill: C.muted, "text-anchor": "end" }, map, "↑ galactic core");
-  }
-  drawMap();
+  // labels kept on the map whichever trip is chosen
+  const LANDMARKS = ["Diaguandri", "Colonia", "Stuemeae FG-Y d7561"];
+  const BUBBLE = 250, lastTrip = TRIPS.length - 1, now = sys[sys.length - 1];
+  const inBubble = s => Math.hypot(s.x, s.z) <= BUBBLE;
+  const tripOf = leg => TRIPS.findLastIndex(t => t.from <= leg);
+  let chosen = lastTrip;          // a TRIPS index, "galaxy" or "bubble"
+  let W, H, view, home, places = [], queued = false;
+  const px = x => W / 2 + (x - view.x) * view.k, py = z => H / 2 - (z - view.z) * view.k;
+  const onMap = (x, y, m) => x > -m && x < W + m && y > -m && y < H + m;
+  const isChosen = s => chosen === "galaxy" || (chosen === "bubble" ? inBubble(s) : tripOf(s.leg) === chosen);
+  const colour = s => typeof chosen === "number" ? LEGS[s.leg].col : tripOf(s.leg) === lastTrip ? C.accent : C.cyan;
 
-  // newest jump first, with a heading wherever the leg changes
-  let lastLeg = 0;
-  const skip = sys.length - vis.length;
-  document.getElementById("jumps").innerHTML = vis.slice(1).map((s, i) => ({ s, i })).reverse().map(({ s, i }) => {
-    const head = s.leg !== lastLeg ? `<div class="jleg" style="color:${LEGS[s.leg].col}"><i style="background:${LEGS[s.leg].col}"></i>${LEGS[s.leg].name}</div>` : "";
-    lastLeg = s.leg;
-    return head + `<div class="jump"><span class="n">${String(skip + i + 1).padStart(2, "0")}</span><span class="sys">${s.n}<em>${s.star}</em></span><span class="d" style="color:${LEGS[s.leg].col}">${s.d.toFixed(2)} ly</span></div>`;
-  }).join("");
+  // the view that fits a list of points
+  function fitTo(pts) {
+    const xs = pts.map(p => p.x), zs = pts.map(p => p.z), pad = W < 500 ? 34 : 56;
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+    return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, k: Math.min((W - 2 * pad) / Math.max(x1 - x0, 20), (H - 2 * pad) / Math.max(z1 - z0, 20)) };
+  }
+  // the jumps that pass a test, plus the system each run of them set out from
+  const withStart = test => sys.filter((s, i) => test(s) || (i + 1 < sys.length && test(sys[i + 1])));
+
+  function setHome() {
+    W = Math.max(Math.round(map.getBoundingClientRect().width) || 760, 280);
+    H = Math.round(W * (W < 500 ? 1.1 : 0.83));
+    map.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    home = chosen === "bubble" ? fitTo([{ x: -BUBBLE, z: -BUBBLE }, { x: BUBBLE, z: BUBBLE }])
+      : fitTo(withStart(isChosen).concat(chosen === "galaxy" ? { x: 0, z: 0 } : []));
+    view = { ...home };
+  }
+  function drawMap() {
+    setHome();
+    paint();
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; paint(); });
+  }
+
+  function paint() {
+    map.textContent = "";
+    mapTip.hidden = true;
+    // grid: the round number of light years nearest 90 px
+    const raw = 90 / view.k, mag = 10 ** Math.floor(Math.log10(raw)), gs = [1, 2, 5, 10].find(m => m * mag >= raw * 0.8) * mag;
+    const left = view.x - W / 2 / view.k, right = view.x + W / 2 / view.k, low = view.z - H / 2 / view.k, high = view.z + H / 2 / view.k;
+    for (let x = Math.ceil(left / gs) * gs; x <= right; x += gs) el("line", { x1: px(x), x2: px(x), y1: 0, y2: H, stroke: C.line }, map);
+    for (let z = Math.ceil(low / gs) * gs; z <= high; z += gs) el("line", { x1: 0, x2: W, y1: py(z), y2: py(z), stroke: C.line }, map);
+    const boxes = [];
+    // a label takes the first free spot of: where it asks to be, right, left, above, below
+    function label(text, x, y, fill, spots) {
+      const fs = 11.5, w = text.length * fs * 0.6;
+      for (const [dx, dy, anchor] of spots.concat([[9, 4, "start"], [-9, 4, "end"], [0, -10, "middle"], [0, 18, "middle"]])) {
+        const bx = x + dx - (anchor === "end" ? w : anchor === "middle" ? w / 2 : 0), by = y + dy;
+        const b = { x0: bx - 3, x1: bx + w + 3, y0: by - fs, y1: by + 4 };
+        if (b.x0 < 0 || b.x1 > W || b.y0 < 0 || b.y1 > H || boxes.some(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0)) continue;
+        boxes.push(b);
+        el("text", { x: x + dx, y: by, "font-size": fs, fill, "text-anchor": anchor }, map, text);
+        return;
+      }
+    }
+    // range rings from Sol, while Sol is in view
+    const sx = px(0), sy = py(0), solIn = onMap(sx, sy, 0);
+    if (solIn) [1, 2, 3].forEach(n => el("circle", { cx: sx, cy: sy, r: n * 2 * gs * view.k, fill: "none", stroke: C.dim, "stroke-dasharray": "2 5" }, map));
+    // everything flown, faint, then the chosen jumps
+    const pt = s => px(s.x).toFixed(1) + "," + py(s.z).toFixed(1);
+    el("polyline", { points: sys.map(pt).join(" "), fill: "none", stroke: C.muted, "stroke-opacity": 0.28, "stroke-width": 1, "stroke-linejoin": "round" }, map);
+    for (let i = 1; i < sys.length;) {
+      if (!isChosen(sys[i])) { i++; continue; }
+      const from = i, leg = sys[i].leg;
+      while (i < sys.length && sys[i].leg === leg && isChosen(sys[i])) i++;
+      el("polyline", { points: sys.slice(from - 1, i).map(pt).join(" "), fill: "none", stroke: colour(sys[from]), "stroke-width": typeof chosen === "number" ? 1.8 : 1, "stroke-opacity": typeof chosen === "number" ? 1 : 0.45, "stroke-linejoin": "round" }, map);
+    }
+    // one mark per system in view; the latest chosen visit gives its colour
+    const byName = {};
+    sys.forEach((s, i) => {
+      const p = byName[s.n] || (byName[s.n] = { s, i, visits: 0, on: false });
+      p.visits++;
+      const on = isChosen(s) || (i + 1 < sys.length && isChosen(sys[i + 1]));
+      if (on || !p.on) { p.i = i; p.s = s; p.on = on; }
+    });
+    places = Object.values(byName).map(p => ({ ...p, x: px(p.s.x), y: py(p.s.z) })).filter(p => onMap(p.x, p.y, 6)).sort((a, b) => a.on - b.on || a.i - b.i);
+    places.forEach(p => {
+      const r = p.on ? (typeof chosen === "number" ? 3.2 : 2.2) : 1.6;
+      const c = p.on ? (isChosen(p.s) ? colour(p.s) : C.fg) : C.muted;
+      el("rect", { x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r, transform: `rotate(45 ${p.x} ${p.y})`, fill: c, "fill-opacity": p.on ? 1 : 0.45 }, map);
+    });
+    const nx = px(now.x), ny = py(now.z);
+    el("circle", { cx: nx, cy: ny, r: 8, fill: "none", stroke: C.accent, "stroke-width": 1.5 }, map);
+    // corner notes: what the grid squares measure, and which way is up
+    el("text", { x: 10, y: H - 10, "font-size": 11.5, fill: C.muted }, map, `1 square = ${fmt(gs)} ly`);
+    el("text", { x: W - 10, y: 18, "font-size": 11.5, fill: C.muted, "text-anchor": "end" }, map, "↑ galactic core");
+    boxes.push({ x0: 0, x1: 170, y0: H - 26, y1: H }, { x0: W - 130, x1: W, y0: 0, y1: 26 });
+    // names, most important first; plain system names join in once few enough are in view
+    if (solIn) {
+      el("circle", { cx: sx, cy: sy, r: 4, fill: C.fg }, map);
+      label("Sol", sx, sy, C.fg, [[-8, -8, "end"]]);
+    }
+    // the overviews label one system per neighbourhood
+    const named = [], crowded = p => typeof chosen !== "number" && named.some(q => Math.hypot(q.x - p.x, q.y - p.y) < 45);
+    const on = places.filter(p => p.on), ends = typeof chosen === "number" ? [withStart(isChosen)[0].n] : [];
+    places.map(p => {
+      const lb = labels[p.s.n], land = LANDMARKS.includes(p.s.n);
+      const rank = p.s.n === now.n ? 5 : land ? 4 : !p.on ? 0 : ends.includes(p.s.n) ? 3 : lb && lb[4] ? 2 : lb && W >= 500 ? 1 : on.length <= 40 ? 0.5 : 0;
+      return { p, lb, rank };
+    }).filter(c => c.rank).sort((a, b) => b.rank - a.rank || b.p.i - a.p.i).forEach(({ p, lb, rank }) => {
+      if (crowded(p)) return;
+      named.push(p);
+      label((lb ? lb[0] : p.s.n) + (rank === 5 ? " · now" : ""), p.x, p.y, rank >= 4 ? C.fg : lb && lb[4] || C.muted, lb ? [[lb[1], lb[2], lb[3]]] : []);
+    });
+    if (solIn) [1, 2, 3].forEach(n => label(fmt(n * 2 * gs) + " ly", sx, sy + n * 2 * gs * view.k, C.muted, [[0, -4, "middle"]]));
+  }
+
+  // newest jump first, with a heading wherever the leg changes; a heading zooms to its leg
+  function listJumps() {
+    let lastLeg = 0, ly = 0, n = 0;
+    const legs = new Set(), title = chosen === "galaxy" ? "Every jump" : chosen === "bubble" ? `Within ${BUBBLE} ly of Sol` : TRIPS[chosen].name;
+    const rows = sys.map((s, i) => ({ s, i })).filter(({ s, i }) => i && isChosen(s)).reverse().map(({ s, i }) => {
+      const L = LEGS[s.leg], col = colour(s);
+      const head = s.leg !== lastLeg ? `<button type="button" class="jleg" data-leg="${s.leg}" style="color:${col}"><i style="background:${col}"></i>${L.name}</button>` : "";
+      lastLeg = s.leg; legs.add(s.leg); ly += s.d; n++;
+      return head + `<div class="jump"><span class="n">${String(i).padStart(2, "0")}</span><span class="sys">${s.n}<em>${s.star}</em></span><span class="d" style="color:${col}">${s.d.toFixed(2)} ly</span></div>`;
+    });
+    document.getElementById("jumps").innerHTML = rows.join("");
+    document.getElementById("jumps").scrollTop = 0;
+    document.getElementById("jtitle").textContent = title;
+    const sum = `${fmt(n)} jump${n === 1 ? "" : "s"} · ${fmt(Math.round(ly))} ly · ${legs.size} leg${legs.size === 1 ? "" : "s"}`;
+    document.getElementById("jsum").textContent = sum;
+    map.setAttribute("aria-label", `Top-down galactic map. ${title}: ${sum}.`);
+  }
+  function choose(c) {
+    chosen = c;
+    tripSel.value = typeof c === "number" ? c : "";
+    document.querySelectorAll(".mapbar [data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === c));
+    drawMap();
+    listJumps();
+  }
+  tripSel.innerHTML = `<option value="" hidden>Choose a trip</option>` + TRIPS.map((t, i) => `<option value="${i}">${t.name}</option>`).reverse().join("");
+  tripSel.addEventListener("change", () => choose(+tripSel.value));
+  document.querySelectorAll(".mapbar [data-view]").forEach(b => b.addEventListener("click", () => choose(b.dataset.view)));
+  document.getElementById("jumps").addEventListener("click", e => {
+    const b = e.target.closest(".jleg");
+    if (!b) return;
+    view = fitTo(withStart(s => s.leg === +b.dataset.leg && isChosen(s)));
+    queue();
+  });
+
+  // zoom about a point on the map, in its own pixels
+  function zoom(f, x, y) {
+    const k = Math.min(Math.max(view.k * f, H / 60000), 40), wx = view.x + (x - W / 2) / view.k, wz = view.z - (y - H / 2) / view.k;
+    view = { x: wx - (x - W / 2) / k, z: wz + (y - H / 2) / k, k };
+    queue();
+  }
+  function pan(dx, dy) {
+    view.x -= dx / view.k;
+    view.z += dy / view.k;
+    queue();
+  }
+  const at = e => { const r = map.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+  const reset = () => { view = { ...home }; queue(); };
+  document.querySelectorAll(".mapbar [data-zoom]").forEach(b => b.addEventListener("click", () => b.dataset.zoom === "fit" ? reset() : zoom(b.dataset.zoom === "in" ? 1.6 : 1 / 1.6, W / 2, H / 2)));
+  // the wheel scrolls the page until the map has been clicked
+  map.addEventListener("wheel", e => {
+    if (document.activeElement !== map && !e.ctrlKey) return;
+    e.preventDefault();
+    const p = at(e);
+    zoom(Math.exp(-Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY), 100) * 0.003), p.x, p.y);
+  }, { passive: false });
+  map.addEventListener("keydown", e => {
+    const step = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key];
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (step) pan(...step);
+    else if (e.key === "+" || e.key === "=") zoom(1.4, W / 2, H / 2);
+    else if (e.key === "-") zoom(1 / 1.4, W / 2, H / 2);
+    else if (e.key === "0") reset();
+    else if (e.key === "Escape") map.blur();
+    else return;
+    e.preventDefault();
+  });
+  let drag = null, pinch = null;
+  map.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch" || e.button) return;
+    map.focus({ preventScroll: true });
+    map.setPointerCapture(e.pointerId);
+    drag = at(e);
+  });
+  map.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const p = at(e);
+    if (drag) { pan(p.x - drag.x, p.y - drag.y); drag = p; }
+    else tipAt(p, 12);
+  });
+  ["pointerup", "pointercancel"].forEach(t => map.addEventListener(t, () => { drag = null; }));
+  map.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") mapTip.hidden = true; });
+  map.addEventListener("click", e => tipAt(at(e), 22));
+  // one finger scrolls the page, two pan and zoom the map
+  const two = e => { const a = at(e.touches[0]), b = at(e.touches[1]); return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+  map.addEventListener("touchstart", e => { if (e.touches.length === 2) { e.preventDefault(); pinch = two(e); } }, { passive: false });
+  map.addEventListener("touchmove", e => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    const p = two(e);
+    pan(p.x - pinch.x, p.y - pinch.y);
+    zoom(p.d / pinch.d, p.x, p.y);
+    pinch = p;
+  }, { passive: false });
+  ["touchend", "touchcancel"].forEach(t => map.addEventListener(t, () => { pinch = null; }));
+
+  function tipAt(p, reach) {
+    let best = null, bd = reach;
+    places.forEach(q => { const d = Math.hypot(q.x - p.x, q.y - p.y) + (q.on ? 0 : 3); if (d <= bd) { bd = d; best = q; } });
+    mapTip.hidden = !best;
+    map.style.cursor = best ? "pointer" : "";
+    if (!best) return;
+    const s = best.s;
+    mapTip.innerHTML = `<b>${s.n}</b><span>${s.star ? "Class " + s.star + " · " : ""}${fmt(Math.round(Math.hypot(s.x, s.z)))} ly from Sol, seen from above</span>`
+      + `<span>${s.d ? s.d.toFixed(2) + " ly jump in" : "Start of the record"}${best.visits > 1 ? ` · ${best.visits} visits` : ""}</span><span>${LEGS[s.leg].name}</span><span>Trip: ${TRIPS[tripOf(s.leg)].name}</span>`;
+    const r = map.getBoundingClientRect(), f = r.width / W, tw = mapTip.offsetWidth, th = mapTip.offsetHeight;
+    mapTip.style.left = Math.max(0, Math.min(best.x * f + 14, r.width - tw)) + "px";
+    mapTip.style.top = (best.y * f + 14 + th > r.height ? Math.max(0, best.y * f - th - 12) : best.y * f + 14) + "px";
+  }
+  choose(lastTrip);
+
   // career eras newest first; the source keeps them in date order
   const eras = document.querySelector("#career .eras");
   [...eras.children].reverse().forEach(e => eras.appendChild(e));
