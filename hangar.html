@@ -95,6 +95,7 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
 .fleet-grid > .active { column-span: all; }
 @media (min-width: 901px) {
   .ship-active.active { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .ship-active.active:not(:has(.shot)) { grid-template-columns: minmax(0, 1fr); }
   .ship-active.active .shot { grid-row: 1 / span 6; width: calc(100% + 20px); margin: -20px 0 0 -20px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); position: sticky; top: 70px; }
 }
 .modfold > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); list-style: none; border-top: 1px solid var(--line); }
@@ -124,7 +125,7 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
   <p class="sub" style="margin:0">Each ship is registered as RI, then a role code and a number: X explorer, C combat, V salvage, T trader, P passenger, M miner, R rescue, G general. In the module lists G1 to G5 are engineering grades, G5 the highest, and SCO marks a supercruise overcharge drive. Flown is the distance each ship has jumped on her own drive since the journal record begins on 3 October 2026; carrier transfers are not counted, and a ship with no jumps on record shows 0.</p>
   <nav class="ship-index" id="ship-index" aria-label="Ships in the hangar"></nav>
   <div class="fleet-grid">
-    <article style="grid-template-columns: minmax(0, 1fr)" class="panel ship-active active" id="ri-r01">
+    <article class="panel ship-active active" id="ri-r01">
       <div class="label long">Rescue · RI-R01 · Active ship · Ray Gateway, Diaguandri · 204 seats</div>
       <h3 class="nm">Lynx Highliner <span>HELIOS CALLS THEM HOME</span></h3>
       <div class="specs"><div><div class="label">Flown</div><div class="v">0 ly</div></div><div><div class="label">Jump range</div><div class="v">46.9 ly</div></div><div><div class="label">Modules</div><div class="v">26.23M</div></div><div><div class="label">Rebuy</div><div class="v">1,311,522</div></div></div>
