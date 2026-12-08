@@ -114,7 +114,7 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
   <div class="eyebrow">HANGAR · 14 SHIPS · HOME PORT RAY GATEWAY, DIAGUANDRI</div>
   <h1>The <span>Hangar</span></h1>
   <div class="idline">
-    <div>Active <b>Caspian Explorer "Hymn of the Long Night" RI-X05</b> · docked at Ray Gateway, Diaguandri</div>
+    <div>Active <b>Lynx Highliner "Helios Calls Them Home" RI-R01</b> · docked at Ray Gateway, Diaguandri</div>
     <div>Registered <b>Diamondback Explorer "Dreaming Void" RI-X02</b></div>
   </div>
 </header>
@@ -124,9 +124,16 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
   <p class="sub" style="margin:0">Each ship is registered as RI, then a role code and a number: X explorer, C combat, V salvage, T trader, P passenger, M miner, R rescue, G general. In the module lists G1 to G5 are engineering grades, G5 the highest, and SCO marks a supercruise overcharge drive. Flown is the distance each ship has jumped on her own drive since the journal record begins on 3 October 2026; carrier transfers are not counted, and a ship with no jumps on record shows 0.</p>
   <nav class="ship-index" id="ship-index" aria-label="Ships in the hangar"></nav>
   <div class="fleet-grid">
-    <article class="panel ship-active active" id="ri-x05">
+    <article style="grid-template-columns: minmax(0, 1fr)" class="panel ship-active active" id="ri-r01">
+      <div class="label long">Rescue · RI-R01 · Active ship · Ray Gateway, Diaguandri · 204 seats</div>
+      <h3 class="nm">Lynx Highliner <span>HELIOS CALLS THEM HOME</span></h3>
+      <div class="specs"><div><div class="label">Flown</div><div class="v">0 ly</div></div><div><div class="label">Jump range</div><div class="v">46.9 ly</div></div><div><div class="label">Modules</div><div class="v">26.23M</div></div><div><div class="label">Rebuy</div><div class="v">1,311,522</div></div></div>
+      <details class="modfold" open><summary>Modules · 5 engineered · 15 stock</summary><ul class="mods"><li><span class="mn">1C Lightweight Alloy</span><span class="me">Selene Jean · <b class="g">G5</b> Heavy Duty</span></li><li><span class="mn">6A Thrusters</span><span class="me">Palin · <b class="g">G5</b> Dirty</span></li><li><span class="mn">5A Frame Shift Drive</span><span class="me">Farseer · <b class="g">G5</b> Long Range · Mass Manager</span></li><li><span class="mn">4D Power Distributor</span><span class="me">Marco Qwent · <b class="g">G3</b> Charge Enhanced</span></li><li><span class="mn">3D Sensors</span><span class="me">Bill Turner · <b class="g">G5</b> Lightweight</span></li><li class="stock"><span class="mn">+15 stock</span><span class="me">5A Power Plant, 6D Life Support, 5C Fuel Tank, 5D MkII Economy Class Passenger Cabin ×5, 4D MkII Economy Class Passenger Cabin, 4A Fuel Scoop, 3A Shield Generator, 2H Guardian FSD Booster, 1E Advanced Docking Computer, 0A Shield Booster, 0I Heat Sink Launcher ×2</span></li></ul></details>
+      <p class="sub" style="margin:0;font-size:13.5px">Taken from a shipyard order in October 2026 and refitted at Ray Gateway on 7 December 2026 to evacuate damaged stations: six economy cabins, a light shield, two heat sinks and no weapons. Engineering has begun; the power plant, life support, shields and heat sinks are still to do, and she has not yet flown.</p>
+    </article>
+    <article class="panel ship-active" id="ri-x05">
       <button class="zoom shot" type="button" data-src="gallery/ships/hymn-of-the-long-night.jpg" data-cap="Caspian Explorer HYMN OF THE LONG NIGHT · RI-X05"><img src="gallery/ships/hymn-of-the-long-night.jpg" width="1600" height="900" alt="Caspian Explorer Hymn Of The Long Night in the hangar" loading="lazy"></button>
-      <div class="label long">Explorer · RI-X05 · Active ship · Ray Gateway, Diaguandri · 2 t cargo · Nomad Refrain · two SRV Scarabs</div>
+      <div class="label long">Explorer · RI-X05 · Stored · Ray Gateway · 2 t cargo · Nomad Refrain · two SRV Scarabs</div>
       <h3 class="nm">Caspian Explorer <span>HYMN OF THE LONG NIGHT</span></h3>
       <div class="specs"><div><div class="label">Flown</div><div class="v">162,104 ly</div></div><div><div class="label">Jump range</div><div class="v">90.0 ly</div></div><div><div class="label">Modules</div><div class="v">18.41M</div></div><div><div class="label">Rebuy</div><div class="v">920,395</div></div></div>
       <details class="modfold" open><summary>Modules · 10 engineered · 11 stock</summary><ul class="mods"><li><span class="mn">1C Mk II Ablative Lightweight Alloys</span><span class="me">Selene Jean · <b class="g">G5</b> Heavy Duty · Deep Plating</span></li><li><span class="mn">6A Power Plant</span><span class="me">Hera Tani · <b class="g">G5</b> Low Emissions · Thermal Spread</span></li><li><span class="mn">7A Mk II Gravity Optimised Thrusters</span><span class="me">Palin · <b class="g">G5</b> Dirty · Stripped Down</span></li><li><span class="mn">8A Mk II Supercharge Optimised Frame Shift Drive (SCO)</span><span class="me">Farseer · <b class="g">G5</b> Long Range · Mass Manager</span></li><li><span class="mn">5D Life Support</span><span class="me">Bill Turner · <b class="g">G3</b> Lightweight</span></li><li><span class="mn">5A Balanced Power Distributor</span><span class="me">Dweller · <b class="g">G5</b> Engine Focused · Stripped Down</span></li><li><span class="mn">8D Sensors</span><span class="me">Lei Cheung · <b class="g">G5</b> Lightweight</span></li><li><span class="mn">5C Bi-Weave Shield Generator</span><span class="me">Lei Cheung · <b class="g">G5</b> Low Power · Stripped Down</span></li><li><span class="mn">1I Long Range Detailed Surface Scanner</span><span class="me">Lei Cheung · <b class="g">G5</b> Expanded Radius</span></li><li><span class="mn">0I Heat Sink Launcher ×2</span><span class="me">Ram Tah · <b class="g">G1</b> Ammo Capacity</span></li><li class="stock"><span class="mn">+11 stock</span><span class="me">7C Fuel Tank, 7A Fuel Scoop, 6A Auto Field-Maintenance Unit, 5H Guardian FSD Booster, 5D Mk II Vessel Hangar, 4H Planetary Vehicle Hangar, 1E Cargo Rack, 1E Auto Field-Maintenance Unit, 1D Repair Limpet Controller, 1E Supercruise Assist, 1E Advanced Docking Computer</span></li></ul></details>
@@ -228,21 +235,14 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
       <details class="modfold" open><summary>Modules · 0 engineered · 19 stock</summary><ul class="mods"><li class="stock"><span class="mn">+19 stock</span><span class="me">1I Lightweight Alloy, 3A Power Plant, 4A Thrusters, 4E Frame Shift Drive, 4D Life Support, 3D Support Focused Power Distributor, 3D Sensors, 4C Fuel Tank, 5C First Class Passenger Cabin, 4E Cargo Rack, 4A Fuel Scoop, 3A Shield Generator, 2E Economy Class Passenger Cabin ×2, 2E Cargo Rack, 1E Supercruise Assist, 1E Advanced Docking Computer, 0I Heat Sink Launcher, 0E Shield Booster, 0I Point Defence</span></li></ul></details>
       <p class="sub" style="margin:0;font-size:13.5px">Bought August 2022. A passenger liner with first-class and economy cabins. Unengineered.</p>
     </article>
-    <article class="panel ship-active" id="ri-r01">
-      <div class="label long">Rescue · RI-R01 · Delivered October 2026 · awaiting outfit · Ray Gateway</div>
-      <h3 class="nm">Lynx Highliner <span>HELIOS</span></h3>
-      <div class="specs"><div><div class="label">Flown</div><div class="v">0 ly</div></div><div><div class="label">Jump range</div><div class="v">–</div></div><div><div class="label">Modules</div><div class="v">–</div></div><div><div class="label">Rebuy</div><div class="v">–</div></div></div>
-      <details class="modfold" open><summary>Modules · 10 engineered · 11 stock</summary><ul class="mods"><li><span class="mn">1B Reinforced Alloy</span><span class="me">planned · Heavy Duty <b class="g">G5</b>, Deep Plating</span></li><li><span class="mn">5A Power Plant</span><span class="me">planned · Armoured <b class="g">G5</b>, Stripped Down</span></li><li><span class="mn">6A Thrusters</span><span class="me">planned · Dirty <b class="g">G5</b>, Drag Drives</span></li><li><span class="mn">5A Frame Shift Drive (SCO)</span><span class="me">planned · Increased Range <b class="g">G5</b>, Mass Manager</span></li><li><span class="mn">6D Life Support</span><span class="me">planned · Lightweight <b class="g">G5</b></span></li><li><span class="mn">5A Power Distributor</span><span class="me">planned · Charge Enhanced <b class="g">G5</b>, Super Conduits</span></li><li><span class="mn">3D Sensors</span><span class="me">planned · Lightweight <b class="g">G5</b></span></li><li><span class="mn">6A Shield Generator</span><span class="me">planned · Reinforced <b class="g">G5</b>, Hi-Cap</span></li><li><span class="mn">0A Shield Booster</span><span class="me">planned · Thermal Resistant <b class="g">G5</b>, Super Capacitors</span></li><li><span class="mn">0A Shield Booster</span><span class="me">planned · Heavy Duty <b class="g">G5</b>, Super Capacitors</span></li><li class="stock"><span class="mn">+11 stock</span><span class="me">5C Fuel Tank, 5E Cargo Rack, 4A Fuel Scoop, 4A Auto Field-Maintenance Unit, 3A Collector Limpet Controller, 1A Fuel Transfer Limpet Controller, 1E Advanced Docking Computer, 5D MkII Economy Class Passenger Cabin ×3, 0I Heat Sink Launcher, 0I Chaff Launcher, 2F Pulse Laser (Gimballed) ×2</span></li></ul></details>
-      <p class="sub" style="margin:0;font-size:13.5px">Taken from a shipyard order on her return in October 2026 and not yet flown. The planned build is a search-and-rescue ship for evacuations, escape pods, black-box salvage and stranded commanders.</p>
-    </article>
   </div>
 </section>
 
 <section>
   <h2>Fleet value</h2>
   <div class="panel hbars">
-    <div class="label long" style="margin-bottom:10px">Value and purchase date per Inara · Aurora and Hymn show modules only, Helios is not yet valued</div>
-    <svg id="fleet" viewBox="0 0 520 420" role="img" aria-label="Fleet value by ship: Archangel highest at 362.5M CR; Hymn of the Long Night 18.4M CR in modules; Helios not yet valued"></svg>
+    <div class="label long" style="margin-bottom:10px">Value and purchase date per Inara · Aurora, Hymn and Helios show modules only</div>
+    <svg id="fleet" viewBox="0 0 520 420" role="img" aria-label="Fleet value by ship: Archangel highest at 362.5M CR; Hymn of the Long Night 18.4M CR and Helios Calls Them Home 26.2M CR in modules"></svg>
   </div>
 </section>
 
@@ -252,7 +252,7 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
 </nav>
 
 <footer>
-  <div>Sources: each ship's latest loadout in the Elite Dangerous journal (with engineering logged after it), the StoredShips snapshot for values, Inara for purchase dates, and the Fleet build file for Helios, which has not been flown.</div>
+  <div>Sources: each ship's latest loadout in the Elite Dangerous journal (with engineering logged after it), the StoredShips snapshot for values, and Inara for purchase dates.</div>
   <div>Modules value and rebuy are as of each ship's last loadout. Aurora's value is modules only; the journal does not report her hull value.</div>
 </footer>
 
@@ -290,11 +290,11 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.6; border-top: 1px
   }
   const drawFleet = () => hbars("fleet", [
     ["Corsair · Archangel", 362526423, "Nov 2026"], ["Python · Hephaestus", 78336357, ""], ["Krait Phantom · Invictus", 76102259, "Sep 2024"], ["Fer-de-Lance · Artemis", 72005800, "Sep 2024"],
-    ["Imperial Clipper · Void Runner", 48147587, "Aug 2024"], ["Caspian · Hymn of the Long Night", 18407872, "modules only"], ["Diamondback Explorer · Dreaming Void", 15403141, "Aug 2022"],
+    ["Imperial Clipper · Void Runner", 48147587, "Aug 2024"], ["Lynx Highliner · Helios Calls Them Home", 26230464, "modules only"], ["Caspian · Hymn of the Long Night", 18407872, "modules only"], ["Diamondback Explorer · Dreaming Void", 15403141, "Aug 2022"],
     ["Mandalay · Aurora", 11542437, "modules only"], ["Type-8 · Compass Rose", 6000467, "Aug 2024"],
     ["Dolphin · Avalon", 5975922, "Aug 2022"], ["Sidewinder · Intrepid", 3322134, "Sep 2024"], ["Viper Mk III · Seraphim Rising", 2931232, "Aug 2022"],
-    ["Hauler · Horizon", 677293, "Jul 2022"], ["Lynx Highliner · Helios", 0, "Oct 2026"]
-  ].map(r => [r[0], r[1], /Aurora|Hymn/.test(r[0]) ? C.dim : C.accent, true, r[2]]), { fmt: v => v ? fmtM(v) : "not valued", left: 290, valueRoom: 150, rowH: 30 });
+    ["Hauler · Horizon", 677293, "Jul 2022"]
+  ].map(r => [r[0], r[1], /Aurora|Hymn|Helios/.test(r[0]) ? C.dim : C.accent, true, r[2]]), { fmt: v => v ? fmtM(v) : "not valued", left: 290, valueRoom: 150, rowH: 30 });
   drawFleet();
   let lastW = innerWidth, rt;
   addEventListener("resize", () => {
