@@ -17,7 +17,7 @@ Character site for CMDR Rislyss (Sarah Waters), an Elite Dangerous commander. St
 | `medical.html`, `psychological.html` | Pilots Federation medical and psychological records |
 | `site.css` | Shared styles: tokens, base type, site nav, common components and family rules |
 | `404.html` | Not-found page GitHub Pages serves for missing paths; links rooted at `/rislyss/` |
-| `gallery/ships/` | Hangar screenshots, named after the ship (`hymn-of-the-long-night.jpg`), 1600×900 |
+| `gallery/ships/` | Hangar screenshots, named after the ship (`hymn-of-the-long-night.jpg`), 1600×900; `full/` holds the 2560×1440 zoom copies |
 | `gallery/concepts/` | Character concept sheets |
 | `gallery/profile/` | Portrait and cockpit video |
 
